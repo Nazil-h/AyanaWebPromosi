@@ -1,0 +1,27 @@
+---
+import { closingContent, site, topContent } from '../data/site';
+import { createWhatsAppLink } from '../utils/whatsapp';
+
+const whatsappLink = createWhatsAppLink(site.whatsapp, topContent.whatsappMessage);
+---
+
+<section id="penutup" aria-labelledby="penutup-title" class="bg-cream px-5 py-16 sm:px-8 sm:py-20">
+  <div class="mx-auto max-w-4xl rounded-[2rem] bg-yellow px-6 py-10 text-center text-ink sm:px-10 sm:py-14">
+    <h2 id="penutup-title" class="font-heading text-3xl font-semibold leading-tight sm:text-4xl">
+      {closingContent.title}
+    </h2>
+    <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed">{closingContent.description}</p>
+    <div class="mt-8">
+      {whatsappLink ? (
+        <a
+          href={whatsappLink}
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-pink-strong px-7 py-3 font-bold text-white hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        >
+          {closingContent.whatsappLabel}
+        </a>
+      ) : (
+        <p class="text-sm font-semibold">{closingContent.whatsappUnavailable}</p>
+      )}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,123 @@
+---
+import { gallery, galleryContent } from '../data/gallery';
+
+const initialVisibleCount = 8;
+const blockColors = ['bg-cream', 'bg-yellow', 'bg-cream border-2 border-pink/60'];
+---
+
+<section id="dokumentasi" aria-labelledby="dokumentasi-title" class="bg-blue px-5 py-16 sm:px-8 sm:py-20">
+  <div class="mx-auto max-w-6xl">
+    <h2 id="dokumentasi-title" class="font-heading text-3xl font-semibold text-ink sm:text-4xl">
+      {galleryContent.title}
+    </h2>
+    <p class="mt-3 max-w-2xl leading-relaxed text-ink">{galleryContent.subtitle}</p>
+    <ul class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4" data-gallery-list>
+      {gallery.map((item, index) => {
+        const colorClass = blockColors[index % blockColors.length];
+        const isExtra = index >= initialVisibleCount;
+        return (
+          <li class:list={[isExtra && 'hidden']} data-gallery-item data-gallery-extra={isExtra ? 'true' : undefined}>
+            <button
+              type="button"
+              data-gallery-open
+              data-gallery-label={item.alt}
+              data-gallery-placeholder={item.image}
+              data-gallery-color={colorClass}
+              aria-label={`${galleryContent.openLabel}: ${item.alt}`}
+              class:list={[
+                'flex aspect-square w-full cursor-pointer flex-col items-center justify-center rounded-2xl p-4 text-center text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink',
+                colorClass,
+              ]}
+            >
+              <span class="h-10 w-10 rounded-full bg-pink/35" aria-hidden="true"></span>
+              <span class="mt-3 text-xs font-semibold leading-snug sm:text-sm">{item.image}</span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+
+    {gallery.length > initialVisibleCount && (
+      <div class="mt-8 flex justify-center">
+        <button
+          type="button"
+          data-gallery-more
+          class="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-pink-strong px-6 py-3 font-bold text-white hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        >
+          {galleryContent.loadMoreLabel}
+        </button>
+      </div>
+    )}
+  </div>
+
+  <dialog
+    data-gallery-dialog
+    aria-labelledby="gallery-dialog-caption"
+    class="m-auto w-[calc(100%-2.5rem)] max-w-lg rounded-[2rem] bg-cream p-5 text-ink backdrop:bg-ink/60 sm:p-6"
+  >
+    <div data-gallery-dialog-block class="flex aspect-square w-full flex-col items-center justify-center rounded-2xl bg-yellow p-6 text-center text-ink">
+      <span class="h-14 w-14 rounded-full bg-pink/40" aria-hidden="true"></span>
+      <p data-gallery-dialog-placeholder class="mt-4 font-heading text-lg font-medium"></p>
+    </div>
+    <p id="gallery-dialog-caption" data-gallery-dialog-caption class="mt-4 text-sm leading-relaxed text-ink"></p>
+    <div class="mt-5 flex justify-end">
+      <button
+        type="button"
+        data-gallery-close
+        class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-pink-strong px-5 py-2.5 text-sm font-bold text-white hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      >
+        {galleryContent.closeLabel}
+      </button>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const dialog = document.querySelector('[data-gallery-dialog]');
+  const dialogBlock = document.querySelector('[data-gallery-dialog-block]');
+  const dialogPlaceholder = document.querySelector('[data-gallery-dialog-placeholder]');
+  const dialogCaption = document.querySelector('[data-gallery-dialog-caption]');
+  const closeButton = document.querySelector('[data-gallery-close]');
+  const moreButton = document.querySelector('[data-gallery-more]');
+
+  const batchSize = 8;
+
+  if (moreButton instanceof HTMLButtonElement) {
+    moreButton.addEventListener('click', () => {
+      const hiddenItems = Array.from(document.querySelectorAll('[data-gallery-extra].hidden'));
+      hiddenItems.slice(0, batchSize).forEach((el) => {
+        el.classList.remove('hidden');
+      });
+      if (hiddenItems.length <= batchSize) {
+        moreButton.hidden = true;
+      }
+    });
+  }
+
+  if (
+    dialog instanceof HTMLDialogElement &&
+    dialogBlock instanceof HTMLElement &&
+    dialogPlaceholder instanceof HTMLElement &&
+    dialogCaption instanceof HTMLElement
+  ) {
+    document.querySelectorAll('[data-gallery-open]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!(button instanceof HTMLButtonElement)) return;
+        const placeholder = button.dataset.galleryPlaceholder ?? '';
+        const label = button.dataset.galleryLabel ?? '';
+        const color = button.dataset.galleryColor ?? 'bg-yellow';
+        dialogBlock.className = `flex aspect-square w-full flex-col items-center justify-center rounded-2xl p-6 text-center text-ink ${color}`;
+        dialogPlaceholder.textContent = placeholder;
+        dialogCaption.textContent = label;
+        dialog.showModal();
+      });
+    });
+
+    closeButton?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+  }
+</script>

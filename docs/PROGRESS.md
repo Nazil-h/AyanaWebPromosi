@@ -1,0 +1,33 @@
+# Progres
+
+## Selesai
+- Fondasi Astro statis, TypeScript, dan Tailwind CSS v4 melalui plugin Vite.
+- Token warna sesuai spesifikasi serta font Fredoka dan Nunito yang di-host sendiri.
+- Layout dasar berbahasa Indonesia, gaya global, dan dukungan reduced motion.
+- Enam berkas data dengan placeholder `ISI:`; promo dinonaktifkan secara default.
+- Fase 2 (bagian atas):
+  - Fungsi pembuat link WhatsApp di `src/utils/whatsapp.ts` (`createWhatsAppLink`, mengembalikan `null` jika nomor masih `ISI:` atau tidak berformat `62...`).
+  - Komponen `Header.astro`, `Hero.astro`, `Programs.astro` (Program unggulan & Program lain beserta harga "Mulai dari" dan tombol WA yang menyebut nama program), serta `WhatsAppBar.astro` (bar bawah agar tidak menutupi konten).
+  - Konten bagian atas dan program disimpan di `src/data/site.ts` dan `src/data/programs.ts`.
+  - Verifikasi visual di lebar 360px (Firefox headless) untuk bagian atas, `#program-unggulan`, dan `#program-lain`: tidak ada overflow horizontal, tipografi dan kontras sesuai spesifikasi.
+- Fase 3 (bagian bawah):
+  - Komponen `Benefits.astro` (Harga terjangkau + 3 slot `ISI:`), `RegistrationSteps.astro` (4 langkah: chat admin, ceritakan kebutuhan anak, atur jadwal, tentor datang), dan `Promo.astro` (tampil hanya jika `active: true`, otomatis disembunyikan di browser jika `endDate` ISO sudah lewat).
+  - Komponen `Gallery.astro` (placeholder blok warna pastel tanpa gambar internet, tampil 8 dulu dengan tombol "Lihat lagi" untuk data > 8, modal perbesaran memakai `<dialog>`), `Testimonials.astro`, `FAQ.astro` (accordion `<details>` dengan 5 topik: jadwal, ganti tentor, area, biaya, cara daftar), `ClosingCTA.astro`, dan `Footer.astro`.
+  - Konten seluruh section disimpan di `src/data/site.ts`, `src/data/promo.ts`, `src/data/gallery.ts`, `src/data/testimonials.ts`, dan `src/data/faq.ts`.
+  - Urutan section di `src/pages/index.astro` sudah lengkap sesuai `docs/SPEC.md`.
+  - Navigasi anchor di `Header` diperbarui lewat `src/data/site.ts` (menambahkan `Cara daftar` dan `FAQ`).
+  - Verifikasi visual di lebar 360px (Firefox headless) untuk `#keunggulan`, `#dokumentasi`, `#faq`, `#penutup`, dan footer: rapi tanpa overflow horizontal, kontras teks baik.
+- Build statis berhasil dengan `ASTRO_TELEMETRY_DISABLED=1 npm run build` (1 halaman, `dist/`).
+
+## Belum
+- Pengisian data asli (`ISI:`) termasuk nomor WhatsApp, harga, deskripsi program, jenjang, keunggulan tambahan, testimoni, jawaban FAQ, media sosial, dan foto asli.
+- SEO lengkap (Open Graph, canonical, `sitemap.xml`, `robots.txt`, JSON-LD `EducationalOrganization`) dan deployment GitHub ke Cloudflare.
+- Pengujian tampilan `WhatsAppBar.astro`, `Promo.astro` saat aktif/kedaluwarsa, serta tombol "Lihat lagi" & modal `<dialog>` galeri dengan banyak foto.
+
+## Masalah
+- Build di sandbox memerlukan `ASTRO_TELEMETRY_DISABLED=1` karena direktori konfigurasi Astro di home tidak dapat ditulis.
+- `npm audit` melaporkan 5 kerentanan transitif (3 moderate, 2 high) melalui Astro/SVGO; perbaikan otomatis yang ditawarkan menurunkan Astro ke versi mayor sebelumnya.
+
+## Langkah berikutnya
+- Lanjutkan Fase 3 (section lanjutan sesuai `docs/SPEC.md`) atau isi data asli di `src/data/` jika sudah tersedia.
+- Pantau pembaruan dependency transitif Astro dan jalankan kembali `npm audit`.

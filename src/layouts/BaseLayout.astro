@@ -1,0 +1,27 @@
+---
+import "../styles/global.css";
+import { site } from "../data/site";
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const {
+    title = `${site.name} | Les Privat Surabaya & Sidoarjo`,
+    description = site.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+    </head>
+    <body class="flex h-dvh flex-col">
+        <slot />
+    </body>
+</html>

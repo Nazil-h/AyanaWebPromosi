@@ -1,0 +1,51 @@
+---
+import { site, topContent } from "../data/site";
+import { createWhatsAppLink } from "../utils/whatsapp";
+
+const whatsappLink = createWhatsAppLink(
+    site.whatsapp,
+    topContent.whatsappMessage,
+);
+---
+
+<header class="bg-cream">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-5 sm:px-8">
+        <a
+            href="#awal"
+            aria-label={`${site.name} — ${topContent.homeLabel}`}
+            class="font-heading text-xl font-semibold leading-none text-ink no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-strong"
+        >
+            {site.name}
+            <span class="text-pink-strong">.</span>
+        </a>
+        {whatsappLink ? (
+            <a
+                href={whatsappLink}
+                class="rounded-full bg-pink-strong px-4 py-2.5 text-sm font-bold text-white hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            >
+                {topContent.whatsappShortLabel}
+            </a>
+        ) : (
+            <span class="text-right text-xs font-semibold text-ink">
+                {topContent.whatsappUnavailable}
+            </span>
+        )}
+        <nav
+            aria-label={topContent.navigationLabel}
+            class="order-last w-full border-t border-ink/15 pt-3 sm:order-none sm:w-auto sm:border-0 sm:pt-0"
+        >
+            <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
+                {topContent.navigation.map((item) => (
+                    <li>
+                        <a
+                            class="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-strong"
+                            href={item.href}
+                        >
+                            {item.label}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </nav>
+    </div>
+</header>

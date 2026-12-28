@@ -1,0 +1,36 @@
+@import '@fontsource-variable/fredoka';
+@import '@fontsource-variable/nunito';
+@import 'tailwindcss';
+
+@theme {
+  --color-pink: #f462a6;
+  --color-pink-strong: #b8336f;
+  --color-blue: #9ab4df;
+  --color-yellow: #d3d166;
+  --color-cream: #f7fbe2;
+  --color-ink: #464543;
+  --font-heading: 'Fredoka Variable', sans-serif;
+  --font-body: 'Nunito Variable', sans-serif;
+}
+
+html {
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

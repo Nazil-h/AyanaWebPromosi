@@ -1,0 +1,26 @@
+---
+import { testimonials, testimonialsContent } from '../data/testimonials';
+---
+
+<section id="testimoni" aria-labelledby="testimoni-title" class="bg-cream px-5 py-16 sm:px-8 sm:py-20">
+  <div class="mx-auto max-w-6xl">
+    <h2 id="testimoni-title" class="font-heading text-3xl font-semibold text-ink sm:text-4xl">
+      {testimonialsContent.title}
+    </h2>
+    <p class="mt-3 max-w-2xl leading-relaxed text-ink">{testimonialsContent.subtitle}</p>
+    <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {testimonials.map((item) => (
+        <li class="flex min-w-0">
+          <figure class="flex w-full flex-col rounded-2xl bg-yellow p-6 text-ink">
+            <blockquote class="leading-relaxed">
+              <p>“{item.text}”</p>
+            </blockquote>
+            <figcaption class="mt-auto pt-5 font-heading text-base font-semibold">
+              — {item.name}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

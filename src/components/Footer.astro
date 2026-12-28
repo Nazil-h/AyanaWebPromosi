@@ -1,0 +1,75 @@
+---
+import { footerContent, site, topContent } from '../data/site';
+import { createWhatsAppLink } from '../utils/whatsapp';
+
+const whatsappLink = createWhatsAppLink(site.whatsapp, topContent.whatsappMessage);
+const isUrl = (value: string) => /^https?:\/\//i.test(value);
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-ink/15 bg-cream px-5 py-12 text-ink sm:px-8">
+  <div class="mx-auto grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="font-heading text-xl font-semibold leading-none">
+        {site.name}
+        <span class="text-pink-strong">.</span>
+      </p>
+      <p class="mt-3 text-sm font-medium text-pink-strong" lang="en">{site.slogan}</p>
+    </div>
+
+    <div>
+      <h2 class="font-heading text-base font-semibold">{footerContent.contactLabel}</h2>
+      <p class="mt-2 text-sm">
+        {whatsappLink ? (
+          <a
+            href={whatsappLink}
+            class="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-strong"
+          >
+            {footerContent.whatsappLabel}: {site.whatsapp}
+          </a>
+        ) : (
+          <span>{site.whatsapp}</span>
+        )}
+      </p>
+    </div>
+
+    <div>
+      <h2 class="font-heading text-base font-semibold">{footerContent.areaLabel}</h2>
+      <p class="mt-2 text-sm">{site.area}</p>
+    </div>
+
+    <div>
+      <h2 class="font-heading text-base font-semibold">{footerContent.socialLabel}</h2>
+      <ul class="mt-2 space-y-2 text-sm">
+        <li>
+          {isUrl(site.socialMedia.instagram) ? (
+            <a
+              href={site.socialMedia.instagram}
+              class="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-strong"
+            >
+              {footerContent.instagramLabel}
+            </a>
+          ) : (
+            <span>{footerContent.instagramLabel}: {site.socialMedia.instagram}</span>
+          )}
+        </li>
+        <li>
+          {isUrl(site.socialMedia.facebook) ? (
+            <a
+              href={site.socialMedia.facebook}
+              class="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-strong"
+            >
+              {footerContent.facebookLabel}
+            </a>
+          ) : (
+            <span>{footerContent.facebookLabel}: {site.socialMedia.facebook}</span>
+          )}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mx-auto mt-10 max-w-6xl border-t border-ink/15 pt-6 text-sm">
+    <p>© {currentYear} {site.name}</p>
+  </div>
+</footer>

@@ -1,0 +1,57 @@
+---
+import { promo, promoContent } from '../data/promo';
+import { site } from '../data/site';
+import { createWhatsAppLink } from '../utils/whatsapp';
+
+const whatsappLink = createWhatsAppLink(site.whatsapp, promoContent.whatsappMessage);
+---
+
+{promo.active && (
+  <section
+    id="promo"
+    aria-labelledby="promo-title"
+    data-promo-section
+    data-promo-end-date={promo.endDate}
+    class="bg-yellow px-5 py-16 sm:px-8 sm:py-20"
+  >
+    <div class="mx-auto max-w-4xl">
+      <article class="rounded-[2rem] bg-cream p-6 text-ink sm:p-10">
+        <p class="inline-flex rounded-full bg-yellow px-4 py-1.5 text-sm font-bold text-ink">
+          {promoContent.label}
+        </p>
+        <h2 id="promo-title" class="mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl">
+          {promo.title}
+        </h2>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed">{promo.description}</p>
+        <p class="mt-4 text-sm font-semibold">
+          {promoContent.endDateLabel}: {promo.endDate}
+        </p>
+        <div class="mt-7">
+          {whatsappLink ? (
+            <a
+              href={whatsappLink}
+              class="inline-flex min-h-12 items-center justify-center rounded-full bg-pink-strong px-6 py-3 font-bold text-white hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            >
+              {promoContent.whatsappLabel}
+            </a>
+          ) : (
+            <p class="text-sm font-semibold">{promoContent.whatsappUnavailable}</p>
+          )}
+        </div>
+      </article>
+    </div>
+  </section>
+)}
+
+<script>
+  const promoSection = document.querySelector('[data-promo-section]');
+  if (promoSection instanceof HTMLElement) {
+    const endDateValue = promoSection.dataset.promoEndDate;
+    if (endDateValue) {
+      const endTime = Date.parse(endDateValue);
+      if (!Number.isNaN(endTime) && endTime < Date.now()) {
+        promoSection.hidden = true;
+      }
+    }
+  }
+</script>
