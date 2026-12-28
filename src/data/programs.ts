@@ -1,6 +1,10 @@
 export const programsContent = {
-  featuredTitle: 'Program unggulan',
-  otherTitle: 'Program lain',
+  title: 'Program les privat',
+  subtitle: 'Geser ke samping untuk melihat seluruh pilihan program.',
+  featuredBadge: 'Unggulan',
+  prevLabel: 'Program sebelumnya',
+  nextLabel: 'Program berikutnya',
+  dotLabel: 'Lihat program',
   levelLabel: 'Jenjang',
   priceLabel: 'Mulai dari',
   whatsappLabel: 'Tanya program',

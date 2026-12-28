@@ -1,6 +1,7 @@
 ---
 import { site, topContent } from "../data/site";
 import { createWhatsAppLink } from "../utils/whatsapp";
+import logo from '../images/logo.svg';
 
 const whatsappLink = createWhatsAppLink(
     site.whatsapp,
@@ -13,10 +14,14 @@ const whatsappLink = createWhatsAppLink(
         <a
             href="#awal"
             aria-label={`${site.name} — ${topContent.homeLabel}`}
-            class="font-heading text-xl font-semibold leading-none text-ink no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-strong"
+            class="inline-flex items-center gap-3 font-heading text-xl font-semibold leading-none text-ink no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-strong"
         >
-            {site.name}
-            <span class="text-pink-strong">.</span>
+            {/* Ruang logo: ganti span di bawah dengan <img src="..." alt="" class="h-full w-full object-cover" /> */}
+            <img src={logo.src} alt="logo" class="h-16 w-auto" />
+            <span>
+                {site.name}
+                <span class="text-pink-strong">.</span>
+            </span>
         </a>
         {whatsappLink ? (
             <a

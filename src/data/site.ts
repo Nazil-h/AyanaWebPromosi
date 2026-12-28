@@ -14,8 +14,7 @@ export const site = {
 export const topContent = {
   navigationLabel: 'Navigasi utama',
   navigation: [
-    { label: 'Program unggulan', href: '#program-unggulan' },
-    { label: 'Program lain', href: '#program-lain' },
+    { label: 'Program', href: '#program' },
     { label: 'Cara daftar', href: '#cara-daftar' },
     { label: 'FAQ', href: '#faq' },
   ],

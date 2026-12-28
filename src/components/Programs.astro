@@ -3,43 +3,72 @@ import { programs, programsContent } from '../data/programs';
 import { site } from '../data/site';
 import { createWhatsAppLink } from '../utils/whatsapp';
 
-const groups = [
-  {
-    id: 'program-unggulan',
-    title: programsContent.featuredTitle,
-    featured: true,
-  },
-  {
-    id: 'program-lain',
-    title: programsContent.otherTitle,
-    featured: false,
-  },
+const orderedPrograms = [
+  ...programs.filter((program) => program.featured),
+  ...programs.filter((program) => !program.featured),
 ];
 ---
 
-{groups.map((group) => (
-  <section
-    id={group.id}
-    aria-labelledby={`${group.id}-title`}
-    data-reveal
-    class:list={['px-5 py-16 sm:px-8 sm:py-20', group.featured ? 'bg-blue' : 'bg-cream']}
-  >
-    <div class="mx-auto max-w-6xl">
-      <h2 id={`${group.id}-title`} class="font-heading text-3xl font-semibold text-ink sm:text-4xl">
-        {group.title}
-      </h2>
-      <ul class:list={[
-        'mt-8 grid gap-5',
-        group.featured ? 'md:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4',
-      ]}>
-        {programs.filter((program) => program.featured === group.featured).map((program) => {
+<section
+  id="program"
+  aria-labelledby="program-title"
+  data-reveal
+  class="bg-cream px-5 py-16 sm:px-8 sm:py-20"
+>
+  <div class="mx-auto max-w-6xl">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 id="program-title" class="font-heading text-3xl font-semibold text-ink sm:text-4xl">
+          {programsContent.title}
+        </h2>
+        <p class="mt-2 max-w-xl leading-relaxed text-ink">{programsContent.subtitle}</p>
+      </div>
+
+      <div class="flex items-center gap-2" aria-label="Kontrol slider program">
+        <button
+          type="button"
+          data-program-prev
+          aria-label={programsContent.prevLabel}
+          class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-ink/25 bg-cream text-lg font-bold text-ink transition-transform duration-150 ease-out hover:bg-yellow active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+        <button
+          type="button"
+          data-program-next
+          aria-label={programsContent.nextLabel}
+          class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-ink/25 bg-cream text-lg font-bold text-ink transition-transform duration-150 ease-out hover:bg-yellow active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="relative mt-8">
+      <ul
+        data-program-track
+        tabindex="0"
+        aria-label={programsContent.title}
+        class="program-slider-track flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pb-4 pt-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+      >
+        {orderedPrograms.map((program, index) => {
           const whatsappLink = createWhatsAppLink(site.whatsapp, program.whatsappMessage);
           return (
-            <li class="flex min-w-0">
-              <article class:list={[
-                'program-card flex w-full flex-col rounded-2xl p-6 text-ink sm:p-7',
-                group.featured ? 'bg-cream' : 'bg-yellow',
-              ]}>
+            <li
+              data-program-slide={index}
+              class="flex w-[82%] min-w-0 shrink-0 snap-start sm:w-[46%] lg:w-[31%]"
+            >
+              <article
+                class:list={[
+                  'program-card flex w-full flex-col rounded-2xl p-6 text-ink sm:p-7',
+                  program.featured ? 'bg-blue' : 'bg-yellow',
+                ]}
+              >
+                {program.featured && (
+                  <span class="mb-3 inline-flex w-fit rounded-full bg-yellow px-3 py-1 text-xs font-bold text-ink">
+                    {programsContent.featuredBadge}
+                  </span>
+                )}
                 <h3 class="font-heading text-2xl font-semibold leading-tight">{program.name}</h3>
                 <p class="mt-3 leading-relaxed">{program.description}</p>
                 <p class="mt-4 text-sm font-semibold">{programsContent.levelLabel}: {program.level}</p>
@@ -65,6 +94,106 @@ const groups = [
           );
         })}
       </ul>
+
+      <div class="mt-4 flex items-center justify-center gap-2" aria-label="Posisi slider program">
+        {orderedPrograms.map((program, index) => (
+          <button
+            type="button"
+            data-program-dot={index}
+            aria-label={`${programsContent.dotLabel}: ${program.name}`}
+            aria-current={index === 0 ? 'true' : 'false'}
+            class="program-slider-dot h-2.5 w-2.5 cursor-pointer rounded-full bg-ink/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          />
+        ))}
+      </div>
     </div>
-  </section>
-))}
+  </div>
+</section>
+
+<script>
+  const track = document.querySelector('[data-program-track]');
+  const prevButton = document.querySelector('[data-program-prev]');
+  const nextButton = document.querySelector('[data-program-next]');
+  const slides = Array.from(document.querySelectorAll('[data-program-slide]'));
+  const dots = Array.from(document.querySelectorAll('[data-program-dot]'));
+
+  if (track instanceof HTMLElement && slides.length > 0) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+    const getStep = () => {
+      const firstSlide = slides[0];
+      if (!(firstSlide instanceof HTMLElement)) return 320;
+      const styles = window.getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap || '20') || 20;
+      return firstSlide.getBoundingClientRect().width + gap;
+    };
+
+    const getActiveIndex = () => {
+      const trackLeft = track.getBoundingClientRect().left;
+      let closestIndex = 0;
+      let minDistance = Number.POSITIVE_INFINITY;
+
+      slides.forEach((slide, index) => {
+        if (!(slide instanceof HTMLElement)) return;
+        const distance = Math.abs(slide.getBoundingClientRect().left - trackLeft);
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestIndex = index;
+        }
+      });
+
+      return closestIndex;
+    };
+
+    const updateControls = () => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (prevButton instanceof HTMLButtonElement) {
+        prevButton.disabled = track.scrollLeft <= 2;
+      }
+      if (nextButton instanceof HTMLButtonElement) {
+        nextButton.disabled = track.scrollLeft >= maxScroll - 2;
+      }
+
+      const activeIndex = getActiveIndex();
+      dots.forEach((dot, index) => {
+        const isActive = index === activeIndex;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
+    };
+
+    prevButton?.addEventListener('click', () => {
+      track.scrollBy({ left: -getStep(), behavior });
+    });
+
+    nextButton?.addEventListener('click', () => {
+      track.scrollBy({ left: getStep(), behavior });
+    });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        const target = slides[index];
+        if (target instanceof HTMLElement) {
+          target.scrollIntoView({ behavior, inline: 'start', block: 'nearest' });
+        }
+      });
+    });
+
+    let rafId = 0;
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (rafId) return;
+        rafId = window.requestAnimationFrame(() => {
+          updateControls();
+          rafId = 0;
+        });
+      },
+      { passive: true },
+    );
+
+    window.addEventListener('resize', updateControls, { passive: true });
+    updateControls();
+  }
+</script>
