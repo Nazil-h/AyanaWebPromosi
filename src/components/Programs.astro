@@ -21,6 +21,7 @@ const groups = [
   <section
     id={group.id}
     aria-labelledby={`${group.id}-title`}
+    data-reveal
     class:list={['px-5 py-16 sm:px-8 sm:py-20', group.featured ? 'bg-blue' : 'bg-cream']}
   >
     <div class="mx-auto max-w-6xl">
@@ -36,7 +37,7 @@ const groups = [
           return (
             <li class="flex min-w-0">
               <article class:list={[
-                'flex w-full flex-col rounded-2xl p-6 text-ink sm:p-7',
+                'program-card flex w-full flex-col rounded-2xl p-6 text-ink sm:p-7',
                 group.featured ? 'bg-cream' : 'bg-yellow',
               ]}>
                 <h3 class="font-heading text-2xl font-semibold leading-tight">{program.name}</h3>

@@ -24,13 +24,141 @@ body {
   margin: 0;
 }
 
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes wa-pulse {
+  0%,
+  75%,
+  100% {
+    transform: scale(1);
+  }
+  85% {
+    transform: scale(1.045);
+  }
+  92% {
+    transform: scale(0.99);
+  }
+}
+
+.hero-stagger {
+  animation: hero-fade-up 600ms ease-out both;
+}
+
+.hero-float {
+  animation: hero-float 6s ease-in-out infinite;
+}
+
+.program-card {
+  transition: transform 200ms ease-out;
+}
+
+@media (hover: hover) {
+  .program-card:hover {
+    transform: translateY(-4px) scale(1.02);
+  }
+}
+
+.program-card:active {
+  transform: scale(0.98);
+}
+
+html.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+}
+
+html.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wa-pulse {
+  animation: wa-pulse 4s ease-out infinite;
+}
+
+.wa-pulse:hover,
+.wa-pulse:focus-visible {
+  animation-play-state: paused;
+}
+
+[data-gallery-dialog] {
+  opacity: 0;
+  transition: opacity 250ms ease-out;
+}
+
+[data-gallery-dialog][open] {
+  opacity: 1;
+}
+
+@starting-style {
+  [data-gallery-dialog][open] {
+    opacity: 0;
+  }
+}
+
+[data-gallery-dialog-block],
+[data-gallery-dialog-caption] {
+  transition: opacity 250ms ease-out;
+}
+
+[data-gallery-dialog-block].is-fading,
+[data-gallery-dialog-caption].is-fading {
+  opacity: 0;
+}
+
+.faq-item .faq-content {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+.faq-item[open] .faq-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  .faq-item[open] .faq-content {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation: none !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition: none !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero-stagger,
+  html.js-reveal [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

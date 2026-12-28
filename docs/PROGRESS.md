@@ -17,6 +17,15 @@
   - Urutan section di `src/pages/index.astro` sudah lengkap sesuai `docs/SPEC.md`.
   - Navigasi anchor di `Header` diperbarui lewat `src/data/site.ts` (menambahkan `Cara daftar` dan `FAQ`).
   - Verifikasi visual di lebar 360px (Firefox headless) untuk `#keunggulan`, `#dokumentasi`, `#faq`, `#penutup`, dan footer: rapi tanpa overflow horizontal, kontras teks baik.
+- Fase 3b (animasi):
+  - Aturan CSS animasi di `src/styles/global.css` hanya memakai `transform` dan `opacity`, tanpa library tambahan.
+  - Hero: teks muncul bertahap (fade + naik 12px, 600ms `ease-out`) dan ilustrasi mengambang pelan (loop 6s, amplitudo -6px).
+  - Kartu program: naik sedikit dan membesar 2% saat hover (desktop), serta transisi tekan `scale(0.98)` saat aktif/disentuh.
+  - Scroll reveal: satu script `IntersectionObserver` kecil di `src/layouts/BaseLayout.astro` untuk section dengan `data-reveal` (fade + naik 16px, 500ms `ease-out`, sekali saja).
+  - Tombol WhatsApp (`WhatsAppBar.astro`): denyut pelan tiap 4 detik yang berhenti saat hover/fokus.
+  - Galeri (`Gallery.astro`): transisi fade 250ms pada lightbox `<dialog>` dan isi foto saat dibuka/berganti.
+  - FAQ (`FAQ.astro`): transisi buka-tutup halus 180ms (`opacity` & `transform`) serta rotasi ikon `+`.
+  - Semua animasi dimatikan lewat `@media (prefers-reduced-motion: reduce)` dan script scroll reveal dilewati bila pengguna mengaktifkannya.
 - Build statis berhasil dengan `ASTRO_TELEMETRY_DISABLED=1 npm run build` (1 halaman, `dist/`).
 
 ## Belum

@@ -8,19 +8,19 @@ const whatsappLink = createWhatsAppLink(site.whatsapp, topContent.whatsappMessag
 <section id="awal" class="px-5 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-14">
   <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-16">
     <div>
-      <h1 class="max-w-xl font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl">{topContent.heading}</h1>
-      <p class="mt-5 max-w-lg text-lg leading-relaxed">{topContent.introduction}</p>
-      <p class="mt-5 font-heading text-lg font-medium text-pink-strong" lang="en">{site.slogan}</p>
-      <div class="mt-8">
+      <h1 class="hero-stagger max-w-xl font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl" style="animation-delay: 0ms;">{topContent.heading}</h1>
+      <p class="hero-stagger mt-5 max-w-lg text-lg leading-relaxed" style="animation-delay: 90ms;">{topContent.introduction}</p>
+      <p class="hero-stagger mt-5 font-heading text-lg font-medium text-pink-strong" lang="en" style="animation-delay: 180ms;">{site.slogan}</p>
+      <div class="hero-stagger mt-8" style="animation-delay: 270ms;">
         {whatsappLink ? (
           <a href={whatsappLink} class="inline-flex min-h-12 items-center justify-center rounded-full bg-pink-strong px-6 py-3 font-bold text-white hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">{topContent.whatsappLabel}</a>
         ) : (
           <p class="font-semibold">{topContent.whatsappUnavailable}</p>
         )}
       </div>
-      <p class="mt-7 inline-flex rounded-full bg-yellow px-4 py-2 text-sm font-bold">{site.area}</p>
+      <p class="hero-stagger mt-7 inline-flex rounded-full bg-yellow px-4 py-2 text-sm font-bold" style="animation-delay: 360ms;">{site.area}</p>
     </div>
-    <div class="flex min-h-64 items-center justify-center rounded-[2rem] bg-blue p-8 text-center sm:min-h-80">
+    <div class="hero-float flex min-h-64 items-center justify-center rounded-[2rem] bg-blue p-8 text-center sm:min-h-80">
       <p class="max-w-56 font-heading text-xl font-medium">{topContent.photoPlaceholder}</p>
     </div>
   </div>
