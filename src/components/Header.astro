@@ -23,18 +23,6 @@ const whatsappLink = createWhatsAppLink(
                 <span class="text-pink-strong">.</span>
             </span>
         </a>
-        {whatsappLink ? (
-            <a
-                href={whatsappLink}
-                class="rounded-full bg-pink-strong px-4 py-2.5 text-sm font-bold text-white hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-            >
-                {topContent.whatsappShortLabel}
-            </a>
-        ) : (
-            <span class="text-right text-xs font-semibold text-ink">
-                {topContent.whatsappUnavailable}
-            </span>
-        )}
         <nav
             aria-label={topContent.navigationLabel}
             class="order-last w-full border-t border-ink/15 pt-3 sm:order-none sm:w-auto sm:border-0 sm:pt-0"
@@ -52,5 +40,25 @@ const whatsappLink = createWhatsAppLink(
                 ))}
             </ul>
         </nav>
+        {whatsappLink ? (
+            <a
+                href={whatsappLink}
+                class="inline-flex min-h-11 items-center justify-center rounded-full bg-pink-strong px-5 py-2.5 text-sm font-bold text-white ring-2 ring-yellow ring-offset-2 ring-offset-cream transition-transform duration-150 ease-out hover:bg-ink active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            >
+                {topContent.whatsappShortLabel}
+            </a>
+        ) : (
+            <div class="flex flex-col items-end gap-1">
+                <span
+                    role="button"
+                    aria-disabled="true"
+                    title={topContent.whatsappUnavailable}
+                    class="inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-full bg-pink-strong px-5 py-2.5 text-sm font-bold text-white ring-2 ring-yellow ring-offset-2 ring-offset-cream"
+                >
+                    {topContent.whatsappShortLabel}
+                </span>
+                <span class="sr-only">{topContent.whatsappUnavailable}</span>
+            </div>
+        )}
     </div>
 </header>

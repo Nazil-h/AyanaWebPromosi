@@ -1,0 +1,158 @@
+---
+interface Props {
+  question: string;
+  defaultOpen?: boolean;
+}
+
+const { question, defaultOpen = false } = Astro.props;
+const panelId = `faq-panel-${Math.random().toString(36).slice(2, 10)}`;
+---
+
+<div
+  class="faq-item rounded-2xl bg-cream text-ink"
+  data-faq-item
+  data-open={defaultOpen ? 'true' : 'false'}
+>
+  <button
+    type="button"
+    data-faq-trigger
+    aria-expanded={defaultOpen ? 'true' : 'false'}
+    aria-controls={panelId}
+    class="flex w-full cursor-pointer items-center justify-between gap-4 rounded-2xl px-6 py-5 text-left font-heading text-lg font-semibold leading-snug text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+  >
+    <span>{question}</span>
+    <span
+      aria-hidden="true"
+      data-faq-icon
+      class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-yellow text-ink"
+      style={defaultOpen ? 'transform: rotate(180deg);' : 'transform: rotate(0deg);'}
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="h-4 w-4"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </span>
+  </button>
+
+  <div
+    id={panelId}
+    data-faq-panel
+    class="overflow-hidden"
+    style={defaultOpen ? 'height: auto; opacity: 1;' : 'height: 0px; opacity: 0;'}
+    hidden={!defaultOpen}
+  >
+    <div class="prose prose-sm max-w-none border-t border-ink/15 px-6 pb-5 pt-4 text-ink prose-headings:font-heading prose-headings:text-ink prose-p:my-2 prose-p:leading-relaxed prose-a:text-pink-strong prose-strong:text-ink prose-li:text-ink">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<script>
+  import { animate } from 'motion';
+
+  const initFaqItems = () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = document.querySelectorAll<HTMLElement>('[data-faq-item]');
+
+    items.forEach((item) => {
+      if (item.dataset.faqBound === 'true') return;
+      item.dataset.faqBound = 'true';
+
+      const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+      const panel = item.querySelector<HTMLElement>('[data-faq-panel]');
+      const icon = item.querySelector<HTMLElement>('[data-faq-icon]');
+
+      if (!trigger || !panel || !icon) return;
+
+      let activeControls: Array<{ stop: () => void }> = [];
+
+      const stopAnimations = () => {
+        activeControls.forEach((control) => control.stop());
+        activeControls = [];
+      };
+
+      trigger.addEventListener('click', () => {
+        const isOpen = item.dataset.open === 'true';
+        const nextOpen = !isOpen;
+
+        stopAnimations();
+        item.dataset.open = nextOpen ? 'true' : 'false';
+        trigger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+
+        if (prefersReducedMotion) {
+          panel.hidden = !nextOpen;
+          panel.style.height = nextOpen ? 'auto' : '0px';
+          panel.style.opacity = nextOpen ? '1' : '0';
+          icon.style.transform = nextOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+          return;
+        }
+
+        if (nextOpen) {
+          panel.hidden = false;
+          const startHeight = panel.getBoundingClientRect().height;
+          const startOpacity = parseFloat(window.getComputedStyle(panel).opacity) || 0;
+          panel.style.height = 'auto';
+          const targetHeight = panel.scrollHeight;
+          panel.style.height = `${startHeight}px`;
+
+          const panelAnim = animate(
+            panel,
+            { height: [`${startHeight}px`, `${targetHeight}px`], opacity: [startOpacity, 1] },
+            { duration: 0.2, ease: 'easeOut' },
+          );
+          const iconAnim = animate(
+            icon,
+            { rotate: 180 },
+            { duration: 0.2, ease: 'easeOut' },
+          );
+
+          activeControls = [panelAnim, iconAnim];
+
+          panelAnim.finished
+            .then(() => {
+              if (item.dataset.open === 'true') {
+                panel.style.height = 'auto';
+              }
+            })
+            .catch(() => {});
+        } else {
+          const currentHeight = panel.scrollHeight;
+          const currentOpacity = parseFloat(window.getComputedStyle(panel).opacity) || 1;
+          panel.style.height = `${currentHeight}px`;
+
+          const panelAnim = animate(
+            panel,
+            { height: [`${currentHeight}px`, '0px'], opacity: [currentOpacity, 0] },
+            { duration: 0.18, ease: 'easeOut' },
+          );
+          const iconAnim = animate(
+            icon,
+            { rotate: 0 },
+            { duration: 0.18, ease: 'easeOut' },
+          );
+
+          activeControls = [panelAnim, iconAnim];
+
+          panelAnim.finished
+            .then(() => {
+              if (item.dataset.open === 'false') {
+                panel.hidden = true;
+              }
+            })
+            .catch(() => {});
+        }
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', initFaqItems);
+  initFaqItems();
+</script>

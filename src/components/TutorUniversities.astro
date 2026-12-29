@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { tutorUniversities, universitiesContent } from '../data/site';
+---
+
+<section
+  id="universitas-tentor"
+  aria-labelledby="universitas-tentor-title"
+  data-reveal
+  class="bg-cream px-5 py-16 sm:px-8 sm:py-20"
+>
+  <div class="mx-auto max-w-6xl">
+    <h2
+      id="universitas-tentor-title"
+      class="font-heading text-3xl font-semibold text-ink sm:text-4xl"
+    >
+      {universitiesContent.title}
+    </h2>
+    <p class="mt-3 max-w-2xl leading-relaxed text-ink">
+      {universitiesContent.subtitle}
+    </p>
+    <ul class="mt-10 flex flex-wrap items-center justify-center gap-10 sm:justify-start sm:gap-14">
+      {tutorUniversities.map((uni) => (
+        <li class="flex items-center justify-center">
+          <Image
+            src={uni.logo}
+            alt={uni.alt}
+            class="h-20 w-auto object-contain sm:h-24"
+            loading="lazy"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

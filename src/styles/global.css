@@ -1,6 +1,7 @@
 @import '@fontsource-variable/fredoka';
 @import '@fontsource-variable/nunito';
 @import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
 @theme {
   --color-pink: #f462a6;
@@ -145,24 +146,6 @@ html.js-reveal [data-reveal].is-visible {
 [data-gallery-dialog-block].is-fading,
 [data-gallery-dialog-caption].is-fading {
   opacity: 0;
-}
-
-.faq-item .faq-content {
-  opacity: 0;
-  transform: translateY(-6px);
-  transition: opacity 180ms ease-out, transform 180ms ease-out;
-}
-
-.faq-item[open] .faq-content {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@starting-style {
-  .faq-item[open] .faq-content {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

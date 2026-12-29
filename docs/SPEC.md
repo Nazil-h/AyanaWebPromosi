@@ -18,18 +18,21 @@ Animasi ringan, hormati `prefers-reduced-motion`.
 Logo: `src/assets/logo` (menyusul, pakai teks dulu).
 
 ## Urutan halaman
-1. Header: logo, menu anchor, tombol WhatsApp
-2. Hero: slogan "making learning fun, and meaningful", "tentor datang ke rumah", area, foto, tombol konsultasi
-3. Program unggulan (kartu besar): Menggambar & Mewarna, Calistung, Mapel SD-SMP
-4. Program lain: Melukis, English for Children, Bahasa Arab, Mengaji
-   - Harga "mulai dari" ada di setiap kartu (tidak ada section harga terpisah)
+1. Header: logo, menu anchor, tombol Daftar Sekarang: saat dipencet diarahkan ke WhatsApp owner
+2. Hero: slogan "making learning fun, and meaningful", "tentor datang ke rumah", area, foto, tombol Daftar Sekarang: saat dipencet diarahkan ke WhatsApp owner
+3. Tentang Kami: keterangan tentang ayana smart class, di sebelah kiri terdapat logo ayana smart class yang agak besar
+4. Our Services: berisi dua card yakni, Private 1-on-1, Private berkelompok (biasanya kakak adik)
 5. Keunggulan: harga terjangkau, sisanya `ISI:`
-6. Cara daftar: chat admin, ceritakan kebutuhan anak, atur jadwal, tentor datang
-7. Promo: tampil hanya jika aktif
-8. Dokumentasi: galeri foto, bisa diperbesar (pakai `<dialog>`)
-9. Testimoni
-10. FAQ (accordion `<details>`): jadwal, ganti tentor, area, biaya, cara daftar
-11. Penutup dan footer: ajakan chat, kontak, area, media sosial
+6. Program unggulan (kartu besar): Menggambar & Mewarna, Calistung, Mapel SD-SMP, Program lain: Melukis, English for Children, Bahasa Arab, Mengaji
+   - Harga "mulai dari" ada di setiap kartu (tidak ada section harga terpisah)
+7. Asal Universitas para Tentor: berisi logo-logo Universitas Tutor
+8. Siswa Ayana Smart Class: - Siswa Kami Berasal dari Berbagai Sekolah: berisi asal sekolah siswa yang sudah atau sedang berada di bawah bimbingan Ayana Smart Class
+9. Cara daftar: chat admin, ceritakan kebutuhan anak, atur jadwal, tentor datang
+10. Promo: tampil hanya jika aktif
+11. Dokumentasi: galeri foto, bisa diperbesar (pakai `<dialog>`)
+12. Testimoni
+13. FAQ (accordion `<details>`): jadwal, ganti tentor, area, biaya, cara daftar
+14. Penutup dan footer: ajakan chat, kontak, area, media sosial
 
 Tidak ada: kurikulum, success stories PTN, profil "tutor muda", form, login, blog.
 

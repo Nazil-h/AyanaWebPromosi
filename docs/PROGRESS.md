@@ -26,16 +26,27 @@
   - Galeri (`Gallery.astro`): transisi fade 250ms pada lightbox `<dialog>` dan isi foto saat dibuka/berganti.
   - FAQ (`FAQ.astro`): transisi buka-tutup halus 180ms (`opacity` & `transform`) serta rotasi ikon `+`.
   - Semua animasi dimatikan lewat `@media (prefers-reduced-motion: reduce)` dan script scroll reveal dilewati bila pengguna mengaktifkannya.
+- Fase 4 (pembaruan urutan `docs/SPEC.md` & revisi FAQ):
+  - Menambah dependency `motion` (animasi Vanilla JS untuk FAQ) dan `@tailwindcss/typography` (`@plugin '@tailwindcss/typography'` di `src/styles/global.css`).
+  - Memperbarui tombol Header dan Hero menjadi tombol **Daftar Sekarang** dengan highlight kontras (`bg-pink-strong text-white` + `ring-2 ring-yellow ring-offset-2 ring-offset-cream`) agar tetap langsung terlihat meski nomor WA masih `ISI:`.
+  - Menambahkan 4 section baru sesuai urutan `docs/SPEC.md` dengan konten di `src/data/site.ts` (placeholder `ISI:`):
+    - `About.astro` (`#tentang-kami`, logo agak besar di sebelah kiri & keterangan Ayana Smart Class).
+    - `Services.astro` (`#layanan`, 2 kartu: Private 1-on-1 dan Private berkelompok / biasanya kakak adik).
+    - `TutorUniversities.astro` (`#universitas-tentor`, latar `bg-cream`, menampilkan logo `ITS.png`, `Unair.png`, `Unesa.png` dari `src/images/univ/` lewat `astro:assets` tanpa teks di bawah logo).
+    - `StudentSchools.astro` (`#sekolah-siswa`, "Siswa Kami Berasal dari Berbagai Sekolah").
+  - Menyusun ulang urutan section di `src/pages/index.astro` (`Keunggulan` sebelum `Program`, diikuti `Asal Universitas para Tentor`, `Siswa Ayana Smart Class`, dst.).
+  - Membuat komponen `src/components/FaqItem.astro` menggunakan `animate` dari `motion` (event `astro:page-load`, tinggi `0` ↔ `scrollHeight`, `opacity`, rotasi ikon panah, hormati `prefers-reduced-motion`) dengan slot jawaban dibungkus `prose prose-sm max-w-none`, lalu memperbarui `src/components/FAQ.astro`.
+  - Menghapus aturan CSS accordion `<details>` lama dari `src/styles/global.css`.
 - Build statis berhasil dengan `ASTRO_TELEMETRY_DISABLED=1 npm run build` (1 halaman, `dist/`).
 
 ## Belum
-- Pengisian data asli (`ISI:`) termasuk nomor WhatsApp, harga, deskripsi program, jenjang, keunggulan tambahan, testimoni, jawaban FAQ, media sosial, dan foto asli.
+- Pengisian data asli (`ISI:`) termasuk nomor WhatsApp, harga, deskripsi program, jenjang, keterangan Tentang Kami, deskripsi Our Services, logo & nama universitas tentor, daftar sekolah siswa, keunggulan tambahan, testimoni, jawaban FAQ, media sosial, dan foto asli.
 - SEO lengkap (Open Graph, canonical, `sitemap.xml`, `robots.txt`, JSON-LD `EducationalOrganization`) dan deployment GitHub ke Cloudflare.
 - Pengujian tampilan `WhatsAppBar.astro`, `Promo.astro` saat aktif/kedaluwarsa, serta tombol "Lihat lagi" & modal `<dialog>` galeri dengan banyak foto.
 
 ## Masalah
 - Build di sandbox memerlukan `ASTRO_TELEMETRY_DISABLED=1` karena direktori konfigurasi Astro di home tidak dapat ditulis.
-- `npm audit` melaporkan 5 kerentanan transitif (3 moderate, 2 high) melalui Astro/SVGO; perbaikan otomatis yang ditawarkan menurunkan Astro ke versi mayor sebelumnya.
+- `npm audit` melaporkan 7 kerentanan transitif (5 moderate, 2 high) melalui Astro/SVGO; perbaikan otomatis yang ditawarkan menurunkan Astro ke versi mayor sebelumnya.
 
 ## Langkah berikutnya
 - Lanjutkan Fase 3 (section lanjutan sesuai `docs/SPEC.md`) atau isi data asli di `src/data/` jika sudah tersedia.

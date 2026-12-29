@@ -1,0 +1,39 @@
+---
+import { aboutContent, site } from '../data/site';
+import logo from '../images/logo.svg';
+---
+
+<section
+  id="tentang-kami"
+  aria-labelledby="tentang-kami-title"
+  data-reveal
+  class="bg-blue px-5 py-16 sm:px-8 sm:py-20"
+>
+  <div class="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[auto_1fr] md:gap-12">
+    <div class="mx-auto flex h-44 w-44 items-center justify-center rounded-3xl bg-cream p-6 md:mx-0 sm:h-52 sm:w-52">
+      <img
+        src={logo.src}
+        alt={aboutContent.logoAlt}
+        class="h-full w-full object-contain"
+        loading="lazy"
+      />
+    </div>
+    <div class="min-w-0">
+      <h2
+        id="tentang-kami-title"
+        class="font-heading text-3xl font-semibold text-ink sm:text-4xl"
+      >
+        {aboutContent.title}
+      </h2>
+      <p class="mt-2 font-heading text-lg font-medium text-ink">
+        {site.name} — “{site.slogan}”
+      </p>
+      <p class="mt-4 max-w-2xl leading-relaxed text-ink">
+        {aboutContent.description}
+      </p>
+      <p class="mt-3 max-w-2xl leading-relaxed text-ink">
+        {aboutContent.highlight}
+      </p>
+    </div>
+  </div>
+</section>
